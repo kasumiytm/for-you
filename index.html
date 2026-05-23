@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: "Great Vibes", cursive !important;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: cursive !important;
+      background: linear-gradient(135deg, #6a0dad, #c026d3, #7e22ce);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      max-width: 900px;
+      width: 90%;
+      border-radius: 25px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      position: relative;
+    }
+    .header {
+      background: linear-gradient(90deg, #7e22ce, #c026d3);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+    .header h1 { font-size: 3.2rem; margin-bottom: 10px; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+    .header p { font-size: 1.4rem; opacity: 0.95; }
+
+    .unmute-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.9);
+      color: #7e22ce;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .slideshow-container { 
+      position: relative; 
+      max-height: 520px; 
+      overflow: hidden; 
+    }
+
+    .slide {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 520px;
+    }
+    .slide.active {
+      display: block;
+    }
+
+    .slides, video {
+      width: 100%; 
+      height: 520px; 
+      object-fit: cover; 
+      display: block;
+    }
+
+    .text-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(126,34,206,0.85));
+      color: white; padding: 40px 30px 30px; text-align: center;
+    }
+    .caption { font-size: 1.6rem; font-weight: 600; margin-bottom: 8px; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+    .message { font-size: 1.2rem; line-height: 1.6; }
+
+    .prev, .next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.3); color: white; border: none;
+      font-size: 2.5rem; padding: 12px 20px; cursor: pointer;
+      border-radius: 50%; transition: all 0.3s; z-index: 10;
+    }
+    .prev:hover, .next:hover { background: rgba(255,255,255,0.6); transform: translateY(-50%) scale(1.1); }
+    .prev { left: 20px; } .next { right: 20px; }
+
+    .dots { text-align: center; padding: 20px 0; background: #f3e8ff; }
+    .dot {
+      height: 14px; width: 14px; margin: 0 6px; background-color: #c4b5fd;
+      border-radius: 50%; display: inline-block; cursor: pointer; transition: 0.4s;
+    }
+    .dot.active { background-color: #7e22ce; transform: scale(1.3); }
+
+    .footer {
+      text-align: center; padding: 25px; background: #f3e8ff;
+      color: #6b21a8; font-size: 1.1rem;
+    }
+    .heart { color: #e11d48; animation: heartbeat 1.5s infinite; }
+    @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>On your special Day!!!</h1>
+      <button class="unmute-btn" id="unmuteBtn">🔊 Enable Sound</button>
+    </div>
+
+    <!-- Slideshow -->
+    <div class="slideshow-container">
+      
+      <!-- Video Slide 1 -->
+      <div class="slide active">
+        <video class="slides" id="video1" loop muted autoplay playsinline>
+          <source src="VID-20260512-WA0008.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <!-- Video Slide 2 -->
+      <div class="slide">
+        <video class="slides" id="video2" loop muted autoplay playsinline>
+          <source src="lv_0_20260523072051_20260523_073546.mp4" type="video/mp4">
+        </video>
+      </div>
+      <!-- Image Slide 3 -->
+      <div class="slide">
+        <img src="lv_0_20260523064530.jpg" class="slides" alt="Memory 3">
+      </div>
+
+      <button class="prev" onclick="plusSlides(-1)">❮</button>
+      <button class="next" onclick="plusSlides(1)">❯</button>
+    </div>
+
+    <div class="dots">
+      <span class="dot active" onclick="currentSlide(1)"></span>
+      <span class="dot" onclick="currentSlide(2)"></span>
+      <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+
+    <div class="footer">
+      Wishing you a year filled with purple dreams and golden moments ❤️<br><br>
+      From <strong>Samuel</strong> with lots of <span class="heart">❤️</span>
+    </div>
+  </div>
+
+  <script>
+    let slideIndex = 1;
+    const video1 = document.getElementById('video1');
+    const video2 = document.getElementById('video2');
+
+    showSlides(slideIndex);
+
+    function plusSlides(n) {
+      showSlides(slideIndex += n);
+    }
+
+    function currentSlide(n) {
+      showSlides(slideIndex = n);
+    }
+
+    function showSlides(n) {
+      let slides = document.getElementsByClassName("slide");
+      let dots = document.getElementsByClassName("dot");
+
+      if (n > slides.length) slideIndex = 1;
+      if (n < 1) slideIndex = slides.length;
+
+      // Pause all videos first
+      video1.pause();
+      video2.pause();
+
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].classList.remove("active");
+      }
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+
+      slides[slideIndex-1].classList.add("active");
+      dots[slideIndex-1].className += " active";
+
+      // Play the current video if it's a video slide
+      if (slideIndex === 1) {
+        video1.play();
+      } else if (slideIndex === 2) {
+        video2.play();
+      }
+    }
+
+    // Unmute functionality
+    const unmuteBtn = document.getElementById('unmuteBtn');
+
+    unmuteBtn.addEventListener('click', () => {
+      video1.muted = false;
+      video2.muted = false;
+      unmuteBtn.textContent = "🔊 Sound On";
+      unmuteBtn.style.background = "#7e22ce";
+      unmuteBtn.style.color = "white";
+    });
+
+    // Auto-play first video on load
+    window.addEventListener('load', () => {
+      video1.play().catch(() => {});
+    });
+  </script>
+</body>
+</html>
